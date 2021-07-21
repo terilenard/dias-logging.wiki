@@ -1,7 +1,14 @@
 # Setup Virtual TPM
+
 The current wiki page describes how to setup the _IBM's TPM 2.0 TSS_ virtual TPM together with the TPM2 Software Stack (TSS), and the TPM tools associated with it. Besides the required dependencies, the commands presented here, that configure and build repositories, were obtain from the installation guide present in the respective repository. In addition to this, service configurations are also offered.
 
 The following guide was tested on a Raspberry Pi 3, running Raspbian OS, with kernel 5.10.17.
+
+Because of a compilation for *tpm-tools* we opted for a specific release, not the latest master one. Below are mentioned the versions and branches of the used repositories:
+* tpm2-tss : master branch with version *3.1.0*
+* tpm2-tools: release tag with version *4.3.2*
+* tpm2-abrmd: master branch with version *2.4.0*
+* ibmtss: version *1.6.0*
 
 ## Step 1: Install tpm2-tss
 
