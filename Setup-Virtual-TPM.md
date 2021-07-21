@@ -100,4 +100,13 @@ Similar to the previous step, configure and build the repository:
 make
 ```
 
+```
+sudo make install
+```
+
+After the installation is completer, in the directory _./tools_ you will find a series of programs allowing you to interact with the tpm from command line.
+
+## Step 3: Install tpm2-abrmd
+
+
 
