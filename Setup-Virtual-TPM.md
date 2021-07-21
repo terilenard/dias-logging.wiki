@@ -16,44 +16,44 @@ The following commands, that configure and build the _tpm2-tss_ library originat
 
 Install the dependencies:
 
-`
+```
 sudo apt -y install autoconf-archive libcmocka0 libcmocka-dev procps iproute2 build-essential git pkg-config gcc libtool automake libssl-dev uthash-dev autoconf doxygen libjson-c-dev libini-config-dev libcurl4-openssl-dev
-`
+```
 
 Clone the repository:
 
-`
+```
 git clone https://github.com/tpm2-software/tpm2-tss.git
-`
+```
 
-`
+```
 cd tpm2-tss.git
-`
+```
 
 If a different configuration is wanted for the library, please consult the [official installation guide](https://github.com/tpm2-software/tpm2-tss/blob/master/INSTALL.md) for additional parameters than the default ones.
 
-`
+```
 ./bootstrap
-`
+```
 
-`
+```
 ./configure
-`
+```
 
 Compile:
 
-`
+```
 make -j4
-`
+```
 
-`
+```
 sudo make install
-`
+```
 
 Post install, as recommended in the install guide:
 
 > It may be necessary to run ldconfig (as root) to update the run-time bindings before executing a program that links against libsapi or a TCTI library:
 
-`
+```
 sudo ldconfig
-`
+```
