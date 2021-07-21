@@ -1,6 +1,6 @@
 # Setup Virtual TPM
 
-The current wiki page describes how to setup the _IBM's TPM 2.0 TSS_ virtual TPM together with the TPM2 Software Stack (TSS), and the TPM tools associated with it. Besides the required dependencies, the commands presented here, that configure and build repositories, were obtain from the installation guide present in the respective repository. In addition to this, service configurations are also offered.
+The current wiki page describes how to setup the _IBM's Software TPM 2.0 _ virtual TPM together with the TPM2 Software Stack (TSS), and the TPM tools associated with it. Besides the required dependencies, the commands presented here, that configure and build repositories, were obtain from the installation guide present in the respective repository. In addition to this, service configurations are also offered.
 
 The following guide was tested on a Raspberry Pi 3, running Raspbian OS, with kernel 5.10.17.
 
@@ -8,7 +8,7 @@ Because of a compilation for *tpm-tools* we opted for a specific release, not th
 * tpm2-tss : master branch with version *3.1.0*
 * tpm2-tools: release tag with version *4.3.2*
 * tpm2-abrmd: master branch with version *2.4.0*
-* ibmtss: version *1.6.0*
+* ibmtss: version *1661*
 
 ## Step 1: Install tpm2-tss
 
@@ -168,17 +168,48 @@ sudo pkill -HUP dbus-daemon
 To obtain the virtual TPM 2.0, it's source code must be downloaded and compiled. At the time when this guide was written, the latest version is 1.6.0.
 
 Download the sources:
-```
-wget https://sourceforge.net/projects/ibmtpm20tss/files/ibmtss1.6.0.tar.gz/download
-```
-
-Untar and cd:
 
 ```
-tar -cvzf ibmtss1.6.0.tar.gz
+mkdir ibmtss
 ```
 
 ```
-cd ibmtss1.6.0.tar.gz
+cd ibmtss
 ```
 
+```
+wget https://sourceforge.net/projects/ibmswtpm2/files/ibmtpm1661.tar.gz
+```
+
+Untar:
+
+
+```
+tar -xvf ibmtpm1661.tar.gz
+```
+
+```
+cd src
+```
+
+Compile:
+
+```
+make
+```
+
+```
+sudo make install
+```
+
+Now, you can run the tpm server as such:
+
+```
+./tpm_server
+```
+
+## Step 5: Configure tpm2-abrmd
+
+Compared to a physical TPM, which is exposed as a linux device, the virtual TPM exposes socket which allows similar interactions with it. Next, we must configure the TPM resource manager (tpm2-abrmd) to connect to the port opened by the tpm_server, and not to the default _/dev/tpm0_ device. This requires some changes on the tpm2-abrmd service unit.
+
+If you followed a similar configuration with the one in this guide, the service file should be located in `/usr/local/lib/systemd/system `.
