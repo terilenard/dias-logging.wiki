@@ -161,3 +161,24 @@ and
 ```
 sudo pkill -HUP dbus-daemon
 ```
+
+
+## Step 4: Install IBM's TPM 2.0 TSS
+
+To obtain the virtual TPM 2.0, it's source code must be downloaded and compiled. At the time when this guide was written, the latest version is 1.6.0.
+
+Download the sources:
+```
+wget https://sourceforge.net/projects/ibmtpm20tss/files/ibmtss1.6.0.tar.gz/download
+```
+
+Untar and cd:
+
+```
+tar -cvzf ibmtss1.6.0.tar.gz
+```
+
+```
+cd ibmtss1.6.0.tar.gz
+```
+
