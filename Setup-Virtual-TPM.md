@@ -86,3 +86,18 @@ git clone https://github.com/tpm2-software/tpm2-tools.git
 
 and _cd_ to the working directory depending on your downloaded repository.
 
+Similar to the previous step, configure and build the repository: 
+
+```
+./bootstrap
+```
+
+```
+./configure
+```
+
+```
+make
+```
+
+
