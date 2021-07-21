@@ -108,5 +108,11 @@ After the installation is completer, in the directory _./tools_ you will find a 
 
 ## Step 3: Install tpm2-abrmd
 
+The original [installation guide](https://github.com/tpm2-software/tpm2-abrmd/blob/master/INSTALL.md#system-user--group) recommends that _tpm2-abrmd_ should be run under user/group _tss_ , or a unprivileged user/group. If _tpm2_tss_ is already install, the _tss_ user should already exist, if not, it must be created:
+
+```
+sudo useradd --system --user-group tss
+```
+
 
 
