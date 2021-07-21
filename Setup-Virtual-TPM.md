@@ -57,3 +57,32 @@ Post install, as recommended in the install guide:
 ```
 sudo ldconfig
 ```
+
+## Step 2: Install tpm2-tools
+
+Dependencies:
+
+```
+sudo apt-get install autoconf automake libtool pkg-config gcc libssl-dev libcurl4-gnutls-dev python-yaml
+```
+
+Get the release used in this guide:
+
+```
+wget https://github.com/tpm2-software/tpm2-tools/releases/download/4.3.2/tpm2-tools-4.3.2.tar.gz
+```
+
+unarchive:
+
+```
+tar -cvzf tpm2-tools-4.3.2.tar.gz
+```
+
+or clone the master branch:
+
+```
+git clone https://github.com/tpm2-software/tpm2-tools.git
+```
+
+and _cd_ to the working directory depending on your downloaded repository.
+
