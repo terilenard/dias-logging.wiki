@@ -258,4 +258,10 @@ After modifying the file, we must reload the service using:
 sudo systemctl daemon-reload
 ```
 
+Last but not least, _cd_ to the _tpm2-abrmd_ downloaded repository and move the following file so the _tss_ can access the dbus:
+
+```
+sudo cp dist/tpm2-abrmd.conf /etc/dbus-1/system.d/tpm2-abrmd.conf 
+```
+
 Now, we can restart the _tpm2-abrmd_ and he will try to connect on port _2321_ on _localhost_ to a virtual tpm.
