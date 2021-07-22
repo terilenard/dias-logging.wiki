@@ -27,7 +27,7 @@ git clone https://github.com/tpm2-software/tpm2-tss.git
 ```
 
 ```
-cd tpm2-tss.git
+cd tpm2-tss
 ```
 
 If a different configuration is wanted for the library, please consult the [official installation guide](https://github.com/tpm2-software/tpm2-tss/blob/master/INSTALL.md) for additional parameters than the default ones.
