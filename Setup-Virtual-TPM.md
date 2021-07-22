@@ -63,7 +63,7 @@ sudo ldconfig
 Dependencies:
 
 ```
-sudo apt-get install autoconf automake libtool pkg-config gcc libssl-dev libcurl4-gnutls-dev python-yaml
+sudo apt-get install autoconf automake libtool pkg-config gcc libssl-dev libcurl4-gnutls-dev python-yaml uuid-dev
 ```
 
 Get the release used in this guide:
