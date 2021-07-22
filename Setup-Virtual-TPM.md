@@ -122,6 +122,12 @@ The original [installation guide](https://github.com/tpm2-software/tpm2-abrmd/bl
 sudo useradd --system --user-group tss
 ```
 
+Install the followings dependencies if not already installed:
+
+```
+sudo apt install libglib2.0-dev
+```
+
 After, the sources can be obtained via git and then compiled with make similarly with the previous projects.
 
 ```
