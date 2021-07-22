@@ -212,4 +212,36 @@ Now, you can run the tpm server as such:
 
 Compared to a physical TPM, which is exposed as a linux device, the virtual TPM exposes socket which allows similar interactions with it. Next, we must configure the TPM resource manager (tpm2-abrmd) to connect to the port opened by the tpm_server, and not to the default _/dev/tpm0_ device. This requires some changes on the tpm2-abrmd service unit.
 
-If you followed a similar configuration with the one in this guide, the service file should be located in `/usr/local/lib/systemd/system `.
+If you followed a similar configuration with the one in this guide, the service file should be located in `/usr/local/lib/systemd/system/tpm2-abrmd.service`.
+
+``` diff
+
+[Unit]                                                                                                                                                                                                                                       
+Description=TPM2 Access Broker and Resource Management Daemon                                                                                                                                                                                
+# These settings are needed when using the device TCTI. If the                                                                                                                                                                               
+# TCP mssim is used then the settings should be commented out.                                                                                                                                                                               
+- After=dev-tpm0.device
++ #After=dev-tpm0.device
+- Requires=dev-tpm0.device                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      
++ #Requires=dev-tpm0.device                                                                                                                                                                                                                                                                                                                                                                                                                                                                 
+
+[Service]                                                                                                                                                                                                                                    
+
+Type=dbus                                                                                                                                                                                                                                    
+
+BusName=com.intel.tss2.Tabrmd                                                                                                                                                                                                                
+- ExecStart=/usr/local/sbin/tpm2-abrmd
++ ExecStart=/usr/local/sbin/tpm2-abrmd --tcti=mssim:host=localhost,port=2321                                                                                                                                                                  User=tss                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  
+
+[Install]                                                                                                                                                                                                                                    
+WantedBy=multi-user.target  
+
+```
+
+After modifying the file, we must reload the service using:
+
+```
+sudo systemctl daemon-reload
+```
+
+Now, we can restart the _tpm2-abrmd_ and he will try to connect on port _2321_ on _localhost_ to a virtual tpm.
