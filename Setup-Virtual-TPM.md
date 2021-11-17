@@ -264,4 +264,28 @@ Last but not least, _cd_ to the _tpm2-abrmd_ downloaded repository and move the 
 sudo cp dist/tpm2-abrmd.conf /etc/dbus-1/system.d/tpm2-abrmd.conf 
 ```
 
+the tpm2-abrmd.conf should look like this:
+```
+<busconfig>
+  <policy user="tss">
+    <allow own="com.intel.tss2.Tabrmd"/>
+  </policy>
+  <policy user="root">
+    <allow own="com.intel.tss2.Tabrmd"/>
+  </policy>
+  <policy context="default">
+    <allow send_destination="com.intel.tss2.Tabrmd"/>
+    <allow receive_sender="com.intel.tss2.Tabrmd"/>
+  </policy>
+</busconfig>
+```
+Change the /dev/tpm0 ownership to tss:
+
+```
+sudo chown tss:tss /dev/tpm0
+```
+
 Now, we can restart the _tpm2-abrmd_ and he will try to connect on port _2321_ on _localhost_ to a virtual tpm.
+
+
+
